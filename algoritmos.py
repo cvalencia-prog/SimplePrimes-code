@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # algoritmos.py -- los dos algoritmos de la sección 5 y sus cómputos.
-#   Proposición 5.2: el algoritmo por vectores dominantes (Teorema 3.12, Lema 3.11, Observación 3.13) decide la
+#   Proposición 5.4: el algoritmo por vectores dominantes (Teorema 3.11, Lema 3.10, Observación 3.12) decide la
 #     simplicidad; se coteja con el cálculo de todas las cubiertas maximales (algoritmo (A) de cubiertas.py) en anticadenas al
 #     azar de soporte gráfica con n <= 6 y exponentes <= 3, con lazos y aristas múltiples.
-#   Teorema 5.4: la programación dinámica por perfiles (Definición 5.3) decide la simplicidad cuando la gráfica soporte, sin
+#   Teorema 5.6: la programación dinámica por perfiles (Definición 5.5) decide la simplicidad cuando la gráfica soporte, sin
 #     lazos ni aristas múltiples, es un bosque; se coteja con (A) en bosques al azar con n <= 9.
 #   Tabla 2: tiempos en árboles al azar con un generador por arista, exponentes en {1,2,3} y el lazo x_v^4 en cerca de
 #     la mitad de los vértices, para cada n de NS: la programación dinámica, el algoritmo por vectores dominantes, el algoritmo
@@ -41,7 +41,7 @@ def critico(g, c, u):
 
 
 def no_simple_dominantes(G, n, sin_maximalidad=False, limite=None):
-    """True si algún M domina a G (Teorema 3.12): se recorren los M con entradas finitas entre los exponentes (Observación 3.13)."""
+    """True si algún M domina a G (Teorema 3.11): se recorren los M con entradas finitas entre los exponentes (Observación 3.12)."""
     E = [sorted({g[j] for g in G if g[j] > 0}) + [INF] for j in range(n)]
     t0 = time.time()
     for M in itertools.product(*E):
@@ -94,7 +94,7 @@ def no_simple_dominantes(G, n, sin_maximalidad=False, limite=None):
 
 # ------------------------------------------------------------------------------------------ programación dinámica en bosques
 def no_simple_bosque(G, n, roto=False):
-    """Teorema 5.4: True si hay dos cubiertas maximales distintas con el mismo soporte; requiere que F sea un bosque."""
+    """Teorema 5.6: True si hay dos cubiertas maximales distintas con el mismo soporte; requiere que F sea un bosque."""
     lazo, arista = {}, {}
     for g in G:
         s = soporte(g)

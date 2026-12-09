@@ -3,13 +3,12 @@
 # Cada ideal: cubiertas maximales por los dos algoritmos de cubiertas.py y por irreducibleDecomposition de Macaulay2,
 # descomposición que da el texto, «simple / no simple», generadores dominados y, donde el texto lo afirma, los pares con el
 # mismo soporte y sus conjuntos R, U, V, el vector M = c ∨ d, el conjunto G_{<M}, las reparaciones M^U, M^V (maximales o no),
-# los generadores críticos que se nombran, las cubiertas fuertes del camino orientado y la familia estrella S_k (k = 1..6).
+# los generadores críticos que se nombran y la familia estrella S_k (k = 1..6).
 # Control negativo: una descomposición alterada, un «simple» alterado, un dominado de más, una reparación no maximal declarada
 # maximal y un crítico falso deben detectarse.
 # Uso: python3 ejemplos.py   (termina en EXITO o FALLA).
 import sys
 import cubiertas as cb
-from orientadas_pesos import cubiertas_fuertes
 
 I = cb.INF
 FALLAS = []
@@ -84,20 +83,14 @@ caso('Ejemplo 3.2, G1, y Ejemplo 3.4', G1,
 caso('Ejemplo 3.2, G2, y Ejemplo 3.7', G2, [(1, I, 2, I), (I, 1, I, 1), (2, 1, 2, I), (2, 1, I, 2)], True, [])
 caso('Ejemplo 3.5', 'x1^2, x2^2, x3^2, x1x2, x1x3', [(1, 2, 2), (2, 1, 1)], False, ['x1x2', 'x1x3'])
 caso('Observación 3.8', 'x1x2, x1x3, x2^2x3, x1^2x4', [(1, 2, I, I), (1, I, 1, I), (2, 1, 1, I), (I, 1, 1, 1)], True, ['x1x2'])
-caso('Ejemplo 3.14', 'x1^2, x2^2, x1x2, x1x3^2, x2x3', [(1, 1, I), (1, 2, 1), (2, 1, 2)], False, ['x1x2', 'x2x3'])
-caso('Ejemplo 3.16', 'x1^2, x3^2, x4^2, x1x3, x2x4, x1x2^2', None, False, None)
-caso('Observación 3.18, sin soporte gráfica', 'x1^3, x1^2x2x3, x1x2^2x3, x2^2x3^2', None, False, None)
-caso('Observación 3.18, sin dominados y no simple, sin soporte gráfica', 'x2^2, x3^2, x1x2x3',
+caso('Ejemplo 3.13', 'x1^2, x2^2, x1x2, x1x3^2, x2x3', [(1, 1, I), (1, 2, 1), (2, 1, 2)], False, ['x1x2', 'x2x3'])
+caso('Ejemplo 3.15', 'x1^2, x3^2, x4^2, x1x3, x2x4, x1x2^2', None, False, None)
+caso('Observación 3.16, sin soporte gráfica', 'x1^3, x1^2x2x3, x1x2^2x3, x2^2x3^2', None, False, None)
+caso('Observación 3.16, sin dominados y no simple, sin soporte gráfica', 'x2^2, x3^2, x1x2x3',
      [(1, 2, 2), (I, 1, 2), (I, 2, 1)], False, [])
-caso('Ejemplo 3.21, G3', 'x1x2, x1^2x3, x2^2x4', [(1, 2, I, I), (2, 1, I, I), (1, I, I, 1), (I, 1, 1, I)], False, ['x1x2'])
-caso('Ejemplo 3.21, G4', 'x1x2, x1^2x3, x2^2x4, x3x4', [(1, 2, 1, I), (2, 1, I, 1), (1, I, I, 1), (I, 1, 1, I)], True, ['x1x2'])
-# --- sección 4
-caso('Ejemplo 4.3', 'x1x2^2, x2x3^3', [(I, 1, I), (1, I, 3), (I, 2, 3)], True, [])
-caso('Observación 4.6 (a), lazo', 'x1^2, x1x2, x1x3', [(1, I, I), (2, 1, 1)], True, [])
-caso('Observación 4.6 (a), arista doble', 'x1x2, x1x3^2, x1^2x3', [(1, I, I), (2, 1, 2), (I, 1, 1)], True, [])
-caso('Observación 4.6 (c)', 'x1x2, x1x3, x2^2x3^2', [(1, 2, I), (1, I, 2), (I, 1, 1)], True, [])
-caso('Observación 4.6 (d)', 'x1x2, x1^2x3, x1^3x4', [(1, I, I, I), (2, 1, I, I), (3, 1, 1, I), (I, 1, 1, 1)], True, [])
-caso('Ejemplo 4.7', 'x1x2, x2^2x3^2, x1^3x3^3', [(1, 2, I), (1, I, 2), (3, 1, I), (I, 1, 3)], False, ['x1x2'])
+caso('Ejemplo 3.14, G3', 'x1x2, x1^2x3, x2^2x4', [(1, 2, I, I), (2, 1, I, I), (1, I, I, 1), (I, 1, 1, I)], False, ['x1x2'])
+caso('Ejemplo 3.14, G4', 'x1x2, x1^2x3, x2^2x4, x3x4', [(1, 2, 1, I), (2, 1, I, 1), (1, I, I, 1), (I, 1, 1, I)], True, ['x1x2'])
+caso('sección 1, triángulo con pesos 1, 2, 3', 'x1x2, x2^2x3^2, x1^3x3^3', [(1, 2, I), (1, I, 2), (3, 1, I), (I, 1, 3)], False, ['x1x2'])
 
 
 def comprobar_casos(casos, alterar=False):
@@ -148,7 +141,7 @@ def particulares():
     exige(es_critico(mon('x1x2', 4), c, 0) and es_critico(mon('x1x2', 4), d, 1), 'Ejemplo 3.4: x1x2 crítico')
     exige(es_critico(mon('x1^2x4', 4), d, 0), 'Ejemplo 3.4: x1^2x4 d-crítico en 1')
     exige(es_critico(mon('x2^2x3', 4), c, 1), 'Ejemplo 3.4: x2^2x3 c-crítico en 2')
-    exige(no_cubiertos(G, (2, 2, 2, I)) == [mon('x1x2', 4)], 'Ejemplo 3.14 (G1): M = (2,2,2,∞)')
+    exige(no_cubiertos(G, (2, 2, 2, I)) == [mon('x1x2', 4)], 'Ejemplo 3.13 (G1): M = (2,2,2,∞)')
 
     # Ejemplo 3.5: H y la familia S_k
     G, n = G_de('x1^2, x2^2, x3^2, x1x2, x1x3')
@@ -161,64 +154,40 @@ def particulares():
         exige(C == esperado, 'Ejemplo 3.5: S_%d' % k)
     di('Ejemplo 3.5: la familia S_k (k = 1..6, con x_0 = x1) tiene exactamente las dos cubiertas del texto')
 
-    # Ejemplo 4.3: cubiertas fuertes = cubiertas maximales
-    F = cubiertas_fuertes(3, [(0, 1), (1, 2)], [1, 2, 3])
-    G, n = G_de('x1x2^2, x2x3^3')
-    exige(sorted(F) == cubiertas(G, n), 'Ejemplo 4.3: cubiertas fuertes')
-    di('Ejemplo 4.3: cubiertas fuertes %s' % [cb.vec(c) for c in sorted(F)])
-
-    # Ejemplo 3.14
+    # Ejemplo 3.13
     G, n = G_de('x1^2, x2^2, x1x2, x1x3^2, x2x3')
     M = (2, 2, 2)
-    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, M)) == ['x1x2', 'x2x3'], 'Ejemplo 3.14: H')
+    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, M)) == ['x1x2', 'x2x3'], 'Ejemplo 3.13: H')
     MU, MV = reparacion(G, M, [0, 2]), reparacion(G, M, [1])
-    exige(MU == (1, 2, 1) and MV == (2, 1, 2), 'Ejemplo 3.14: M^U, M^V')
-    exige(es_maximal(MU, G) and es_maximal(MV, G), 'Ejemplo 3.14: M^U, M^V maximales')
+    exige(MU == (1, 2, 1) and MV == (2, 1, 2), 'Ejemplo 3.13: M^U, M^V')
+    exige(es_maximal(MU, G) and es_maximal(MV, G), 'Ejemplo 3.13: M^U, M^V maximales')
     exige(es_critico(mon('x2^2', 3), MU, 1) and es_critico(mon('x1^2', 3), MV, 0) and es_critico(mon('x1x3^2', 3), MV, 2),
-          'Ejemplo 3.14: críticos nombrados')
+          'Ejemplo 3.13: críticos nombrados')
 
     # Ejemplo 3.15
-    G, n = G_de('x1x2, x1x3, x2^2x3, x1^2x4')
-    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, (2, 2, I, I))) == ['x1x2', 'x1x3'], 'Ejemplo 3.15: M1')
-    M = (2, 2, 1, I)
-    exige([cb.monomio(h) for h in no_cubiertos(G, M)] == ['x1x2'], 'Ejemplo 3.15: M2, H')
-    MU = reparacion(G, M, [0])
-    exige(MU == (1, 2, 1, I) and cb.es_cubierta(MU, G) and not es_maximal(MU, G), 'Ejemplo 3.15: M^U no maximal')
-
-    # Ejemplo 3.16
     G, n = G_de('x1^2, x3^2, x4^2, x1x3, x2x4, x1x2^2')
     M = (2, 2, 2, 2)
-    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, M)) == ['x1x3', 'x2x4'], 'Ejemplo 3.16: H')
+    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, M)) == ['x1x3', 'x2x4'], 'Ejemplo 3.15: H')
     a, b = reparacion(G, M, [0, 1]), reparacion(G, M, [2, 3])
-    exige(a == (1, 1, 2, 2) and b == (2, 2, 1, 1) and es_maximal(a, G) and es_maximal(b, G), 'Ejemplo 3.16: U={1,2}')
+    exige(a == (1, 1, 2, 2) and b == (2, 2, 1, 1) and es_maximal(a, G) and es_maximal(b, G), 'Ejemplo 3.15: U={1,2}')
     a, b = reparacion(G, M, [0, 3]), reparacion(G, M, [1, 2])
-    exige(a == (1, 2, 2, 1) and not es_maximal(a, G) and b == (2, 1, 1, 2) and es_maximal(b, G), 'Ejemplo 3.16: U={1,4}')
+    exige(a == (1, 2, 2, 1) and not es_maximal(a, G) and b == (2, 1, 1, 2) and es_maximal(b, G), 'Ejemplo 3.15: U={1,4}')
     C = cubiertas(G, n)
     tres = [c for c in C if cb.soporte(c) == frozenset(range(4))]
-    exige(sorted(tres) == sorted([(1, 1, 2, 2), (2, 2, 1, 1), (2, 1, 1, 2)]), 'Ejemplo 3.16: tres con el mismo radical')
-    di('Ejemplo 3.16: cubiertas con soporte {1,2,3,4}: %s' % [cb.vec(c) for c in sorted(tres)])
+    exige(sorted(tres) == sorted([(1, 1, 2, 2), (2, 2, 1, 1), (2, 1, 1, 2)]), 'Ejemplo 3.15: tres con el mismo radical')
+    di('Ejemplo 3.15: cubiertas con soporte {1,2,3,4}: %s' % [cb.vec(c) for c in sorted(tres)])
 
-    # Observación 3.18: c = (3,∞,1), d = (1,∞,2) maximales; G_{<c∨d} con tres variables
+    # Observación 3.16: c = (3,∞,1), d = (1,∞,2) maximales; G_{<c∨d} con tres variables
     G, n = G_de('x1^3, x1^2x2x3, x1x2^2x3, x2^2x3^2')
     C = cubiertas(G, n)
-    exige((3, I, 1) in C and (1, I, 2) in C, 'Observación 3.18: c, d')
-    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, (3, I, 2))) == ['x1^2x2x3', 'x1x2^2x3'], 'Observación 3.18: G_<M')
+    exige((3, I, 1) in C and (1, I, 2) in C, 'Observación 3.16: c, d')
+    exige(sorted(cb.monomio(h) for h in no_cubiertos(G, (3, I, 2))) == ['x1^2x2x3', 'x1x2^2x3'], 'Observación 3.16: G_<M')
 
-    # Ejemplo 3.20 con G1: G'' = {x3^2x4^2}, sus cubiertas y el par que predice cada una
-    G, n = G_de(G1)
-    Gpp = [g for g in G if g[0] == 0 and g[1] == 0]
-    Cpp = cb.cubiertas_maximales(Gpp, n)
-    exige(sorted(Cpp) == [(I, I, 2, I), (I, I, I, 2)], 'Ejemplo 3.20: cubiertas de G\'\'')
-    C = cubiertas(G, n)
-    for ap in Cpp:
-        c = (1, 2) + ap[2:]
-        d = (2, 1) + ap[2:]
-        exige(c in C and d in C, 'Ejemplo 3.20: el par de %s' % cb.vec(ap))
-    # Ejemplo 3.21, G3: M = (2,2,∞,∞) domina
+    # Ejemplo 3.14, G3: M = (2,2,∞,∞) domina
     G, n = G_de('x1x2, x1^2x3, x2^2x4')
     M = (2, 2, I, I)
-    exige([cb.monomio(h) for h in no_cubiertos(G, M)] == ['x1x2'], 'Ejemplo 3.21: H de G3')
-    exige(es_maximal(reparacion(G, M, [0]), G) and es_maximal(reparacion(G, M, [1]), G), 'Ejemplo 3.21: M^{1}, M^{2}')
+    exige([cb.monomio(h) for h in no_cubiertos(G, M)] == ['x1x2'], 'Ejemplo 3.14: H de G3')
+    exige(es_maximal(reparacion(G, M, [0]), G) and es_maximal(reparacion(G, M, [1]), G), 'Ejemplo 3.14: M^{1}, M^{2}')
 
 
 def control_negativo():

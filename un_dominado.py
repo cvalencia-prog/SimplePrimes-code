@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-# un_dominado.py -- comprueba la Observación 3.26 (la reducción con un solo generador dominado) para
-#   G^1_Phi = {x_u^2x_a, x_ux_{v_i}^2, x_{v_i}^2x_l (l en C_i), x_{y_j}x_{ybar_j}, x_w^2x_b, x_ux_w}:
+# un_dominado.py -- comprueba la Proposición 4.7 (la reducción con un solo generador dominado) para
+#   G'_Phi = {x_u^2x_a, x_ux_{v_i}^2, x_{v_i}^2x_l (l en C_i), x_{y_j}x_{ybar_j}, x_w^2x_b, x_ux_w}:
 #   A1: es una anticadena; su soporte es una gráfica simple sin lazos, con un generador por arista y exponentes <= 2.
 #   A2: el único generador dominado es x_ux_w.
 #   A3: I no es simple  <=>  Phi es satisfacible, también con m = 0.
@@ -124,7 +124,7 @@ def satisfacible(k, clausulas):
 
 
 def par_de_la_prueba(k, clausulas, idx, n):
-    """El par (c, d) de la demostración de la Observación 3.26, para la primera asignación que satisface Phi."""
+    """El par (c, d) de la demostración de la Proposición 4.7, para la primera asignación que satisface Phi."""
     for t in itertools.product((False, True), repeat=k):
         if all(any(t[j] == (s == 0) for (j, s) in C) for C in clausulas):
             c = [INF] * n

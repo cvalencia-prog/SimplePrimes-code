@@ -1,16 +1,16 @@
 # -*- coding: utf-8 -*-
-# multiplicidad.py -- comprueba lo que afirman la Definición 2.2, la sección 2.1 y la Observación 3.22.
+# multiplicidad.py -- comprueba lo que afirman la Definición 2.2, la sección 2.1 y la Observación 4.2.
 #   (1) Las cifras de la sección 2.1 y de la introducción: para <x1^2,x1x2,x2^2> y p=<x1,x2>, longitud 3 y mu=2;
 #       para <x1^2,x2>, longitud 2 y mu=1.
 #   (2) mu_G(p) (número de cubiertas maximales con soporte T, p=<x_j : j en T>) es la dimensión del zócalo de (S/I_G)_p, el
 #       número de Bass mu_0(p,S/I_G); y es 0 exactamente cuando p no es asociado.  El zócalo se calcula sin cubiertas:
 #       localizar en p es poner x_j=1 fuera de T; el zócalo de la localización es (J:m)/J para el ideal monomial J así obtenido
 #       en k[x_T], con base los monomios w fuera de J con x_i w en J para todo i en T, y w_i < (mayor exponente de x_i en J).
-#   (3) Observación 3.22: el criterio de dominado en O(n|G|) (máximo de cada columna) coincide con la definición
+#   (3) Observación 4.2: el criterio de dominado en O(n|G|) (máximo de cada columna) coincide con la definición
 #       (cubiertas.dominados), y el certificado de no simple (dos cubiertas maximales con el mismo soporte, comprobadas con el
 #       Lema 2.4) existe exactamente cuando I_G no es simple.
 # Instancias: anticadenas al azar con n <= 4 variables, exponentes <= 3 y hasta 6 generadores, la mitad sin la hipótesis de
-# gráfica (la sección 2.1 y la parte NP de la Observación 3.22 valen para toda anticadena); semilla fija.
+# gráfica (la sección 2.1 y la parte NP de la Observación 4.2 valen para toda anticadena); semilla fija.
 # Controles negativos: la longitud no es mu en el ejemplo (1); un zócalo que olvida una variable falla en algún caso; un
 # criterio de dominado con «<=» falla en algún caso.
 # Uso: python3 multiplicidad.py [N] [semilla]   (termina en EXITO o FALLA).

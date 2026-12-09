@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-# reduccion_sat.py -- comprueba en instancias chicas de satisfacibilidad las dos reducciones de la sección 3.5.
-#   (A) Teorema 3.24: para una instancia Phi con variables y_1..y_k y cláusulas C_1..C_m (m >= 1), la anticadena G_Phi de la
-#       Definición 3.23,  { x_u^2 x_a,  x_u x_{v_i},  x_{v_i}^2 x_l (l en C_i),  x_y x_{no y} },  NO es simple  <=>  Phi es
+# reduccion_sat.py -- comprueba en instancias chicas de satisfacibilidad la reducción del Teorema 4.5 y otra adicional.
+#   (A) Teorema 4.5: para una instancia Phi con variables y_1..y_k y cláusulas C_1..C_m (m >= 1), la anticadena G_Phi de la
+#       Definición 4.3,  { x_u^2 x_a,  x_u x_{v_i},  x_{v_i}^2 x_l (l en C_i),  x_y x_{no y} },  NO es simple  <=>  Phi es
 #       satisfacible.  También con el lazo x_u^2 en lugar de x_u^2 x_a, como dice la demostración.
-#   (B) Teorema 3.29, segunda demostración: para la anticadena G'_Phi de la Definición 3.28,
+#   (B) una comprobación adicional del conteo del Teorema 4.9, que no está en el artículo: para la anticadena G''_Phi,
 #       { x_l^2 (l literal),  x_y x_{no y},  x_{v_i} x_l (l en C_i) },  el número de cubiertas maximales de soporte total
 #       (= mu de <todas las variables>) es el número de asignaciones que satisfacen Phi (m >= 0).
-#   El caso m = 0 de (A), excluido por el Teorema 3.24: G_Phi es simple aunque Phi sea satisfacible.
+#   El caso m = 0 de (A), excluido por el Teorema 4.5: G_Phi es simple aunque Phi sea satisfacible.
 # Instancias: a lo más 4 variables y 5 cláusulas.
 #   R1: k=1, todas las colecciones de 1..3 cláusulas distintas entre los 4 subconjuntos de literales (incluida la vacía);
 #   R2: k=2, todas las colecciones de 1..3 cláusulas distintas entre los 16 subconjuntos de literales;
@@ -156,7 +156,7 @@ for rango, k, col in instancias():
         G3, n3 = anticadena_B(k, col, sin_lazos=True)
         neg3 += sum(1 for c in cb.cubiertas_maximales(G3, n3) if len(cb.soporte(c)) == n3) != ns
 
-# caso m = 0: Phi sin cláusulas es satisfacible y G_Phi es simple (por eso el Teorema 3.24 pide m >= 1); en (B), mu = 2^k.
+# caso m = 0: Phi sin cláusulas es satisfacible y G_Phi es simple (por eso el Teorema 4.5 pide m >= 1); en (B), mu = 2^k.
 for k in (1, 2, 3):
     G, n = anticadena_A(k, [], 'hoja')
     assert simple(maximales_dos(G, n)), 'm = 0: G_Phi debía ser simple'

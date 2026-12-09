@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# independientes.py -- comprueba el Lema 3.27.  Para una gráfica simple H con vértices 1..n y al menos una arista, y todo
+# independientes.py -- comprueba el Lema 4.8.  Para una gráfica simple H con vértices 1..n y al menos una arista, y todo
 # L ⊆ V(H), las cubiertas maximales de G_{H,L} (aristas x_v x_w de H y lazos x_v^2, v ∈ L) con soporte completo son
 # exactamente los vectores c^W (2 en W, 1 fuera), con W un conjunto independiente maximal de H contenido en L.  Además: si
 # L = V, toda cubierta maximal tiene soporte completo y mu(m) es el número de conjuntos independientes maximales.
@@ -115,7 +115,7 @@ for n in range(2, 7):
                 full = {c for c in M if all(x != INF for x in c)}
                 pred = {cW(n, W) for W in mis if W <= L}
                 if full != pred:
-                    print("FALLA: Lema 3.27", n, edges, sorted(L), full, pred); fallas += 1
+                    print("FALLA: Lema 4.8", n, edges, sorted(L), full, pred); fallas += 1
                 if r == n:
                     if full != M:
                         print("FALLA: con L = V hay una componente sin radical m", n, edges); fallas += 1

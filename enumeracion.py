@@ -7,7 +7,7 @@
 #           anticadena (a < e en cada arista de un vértice con lazo).
 #   Con --max-aristas K se toman solo las gráficas con a lo más K aristas.
 # Se toma una gráfica por clase de isomorfismo (con su conjunto de lazos), y en cada variable los exponentes positivos que
-# aparecen son 1, 2, ..., k (Lema 4.4); no se identifican las anticadenas que intercambian los automorfismos.
+# aparecen son 1, 2, ..., k (Lema 5.1); no se identifican las anticadenas que intercambian los automorfismos.
 # Para cada anticadena se cuentan: si es simple y si tiene un generador dominado.  Se comprueba el Teorema 3.6: toda
 # anticadena sin generador dominado es simple; si alguna no lo es, se imprime y el guion termina en FALLA.
 # Autotest y control negativo (--autotest): ejemplos conocidos caen donde deben, y los números de gráficas conexas, de
@@ -173,7 +173,7 @@ def autotest():
     esperado = {((1, 1),), ((1, 2), (2, 1)), ((1, 1), (2, 0)), ((1, 1), (2, 0), (0, 2))}
     obtenido = {tuple(sorted(G)) for G in instancias_M(2, 2)}
     assert {tuple(sorted(x)) for x in esperado} == obtenido, ('M(2,2)', obtenido)
-    # control negativo: la cuenta detecta una anticadena sin dominado y no simple (la de la Observación 3.18, cuyo soporte
+    # control negativo: la cuenta detecta una anticadena sin dominado y no simple (la de la Observación 3.16, cuyo soporte
     # no es una gráfica)
     _, simple, dom = trabajo(cb.parse_monomios('x2^2, x3^2, x1x2x3')[0])
     assert not simple and not dom, 'el control negativo no detectó la anticadena'
